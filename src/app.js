@@ -21,23 +21,35 @@ copyButton?.addEventListener('click', async () => {
   const qq = copyButton.dataset.qq;
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(qq);
-    } else {
-      const field = document.createElement('textarea');
-      field.value = qq;
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.append(field);
-      field.select();
-      const copied = document.execCommand('copy');
-      field.remove();
-      if (!copied) throw new Error('Copy unavailable');
+      try {
+        await navigator.clipboard.writeText(qq);
+      } catch {
+        if (!copyLegacy(qq)) throw new Error('Copy unavailable');
+      }
+    } else if (!copyLegacy(qq)) {
+      throw new Error('Copy unavailable');
     }
     copyFeedback.textContent = `已复制 QQ：${qq}`;
   } catch {
     copyFeedback.textContent = `复制失败，请手动复制 QQ：${qq}`;
   }
 });
+
+function copyLegacy(value) {
+  const field = document.createElement('textarea');
+  try {
+    field.value = value;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+  }
+}
 
 const qrDialog = document.getElementById('qr-dialog');
 document.getElementById('qr-open')?.addEventListener('click', () => qrDialog.showModal());
