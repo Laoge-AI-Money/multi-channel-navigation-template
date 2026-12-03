@@ -6,7 +6,7 @@
 
 ## 预览
 
-以下截图由脱敏示例数据生成。在线演示地址：**待填写**（可按下方教程部署 GitHub Pages）。
+以下截图由脱敏示例数据生成。在线演示：[GitHub Pages 在线预览](https://laoge-ai-money.github.io/multi-channel-navigation-template/)（展示虚拟示例数据）。
 
 ![桌面端预览](docs/screenshots/desktop.png)
 
