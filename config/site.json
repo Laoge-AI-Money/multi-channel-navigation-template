@@ -1,0 +1,30 @@
+{
+  "siteName": "我的导航站",
+  "siteDescription": "一个简单、轻量、可自定义的多入口导航网站。",
+  "logo": "assets/logo.svg",
+  "heroTitle": "把常用入口整理在一起",
+  "heroSubtitle": "浏览多个店铺与合作渠道，按自己的需要选择入口。",
+  "contact": {
+    "title": "联系作者",
+    "description": "有建站或部署需求？请通过公开的联系方式交流。",
+    "label": "公开邮箱（请修改）",
+    "url": "mailto:hello@example.com"
+  },
+  "shops": [
+    { "id": "shop_01", "name": "示例店铺A", "description": "展示主要服务与资源入口。", "audience": "首次浏览的访客", "url": "https://example.com/shop-a", "tag": "主推推荐", "button": "查看店铺", "featured": true },
+    { "id": "shop_02", "name": "示例店铺B", "description": "展示另一类商品或服务。", "audience": "想比较不同选择的访客", "url": "https://example.com/shop-b", "tag": "补充选择", "button": "查看店铺" },
+    { "id": "shop_03", "name": "示例店铺C", "description": "展示独立的资源入口。", "audience": "有特定需求的访客", "url": "https://example.com/shop-c", "tag": "分类入口", "button": "查看店铺" },
+    { "id": "shop_04", "name": "示例店铺D", "description": "可作为其他入口的备选。", "audience": "需要更多选择的访客", "url": "https://example.com/shop-d", "tag": "更多资源", "button": "查看店铺" }
+  ],
+  "agents": [
+    { "id": "agent_01", "name": "示例合作渠道A", "description": "查看合作方式与申请条件。", "audience": "希望了解合作的访客", "url": "https://example.com/partner-a", "tag": "推荐渠道", "button": "了解合作", "featured": true },
+    { "id": "agent_02", "name": "示例合作渠道B", "description": "浏览另一种合作模式。", "audience": "想比较不同规则的访客", "url": "https://example.com/partner-b", "tag": "合作入口", "button": "了解合作" },
+    { "id": "agent_03", "name": "示例合作渠道C", "description": "适合展示独立的合作页面。", "audience": "有专项需求的访客", "url": "https://example.com/partner-c", "tag": "专项渠道", "button": "了解合作" },
+    { "id": "agent_04", "name": "示例合作渠道D", "description": "可作为补充合作入口。", "audience": "需要更多选择的访客", "url": "https://example.com/partner-d", "tag": "补充渠道", "button": "了解合作" }
+  ],
+  "faq": [
+    { "question": "如何修改网站内容？", "answer": "编辑 config/site.json，运行 npm run build，即可更新站点名称、卡片和联系方式。" },
+    { "question": "入口点击数代表成交吗？", "answer": "不代表。演示版只在当前浏览器保存入口点击次数，无法证明注册、下单或付款。" },
+    { "question": "可以增加或删除入口吗？", "answer": "可以。直接在 shops 或 agents 数组中添加或删除对象，再重新构建即可。" }
+  ]
+}
