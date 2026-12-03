@@ -1,28 +1,57 @@
 # 多渠道导航网站模板
 
-一个简单、轻量、可自定义的多入口导航网站。基于原生 HTML、CSS 和 JavaScript，无框架依赖。适合多店铺导航、资源聚合、合作伙伴展示、小型工作室服务入口和个人站点。
+**Multi-Channel Navigation Template**
 
-> 仓库内的店铺、合作渠道和邮箱均为虚拟示例。部署前请替换成自己的信息。入口点击不代表注册、成交或付款。
+一个轻量、简洁、可配置的多入口导航网站模板，适合个人站长、资源整合者和有多渠道展示需求的用户。基于原生 HTML、CSS、JavaScript 和 Node.js 构建脚本，无第三方 npm 依赖。
 
-## 预览
+**[🌐 在线体验作者的实际项目：掌上营业厅](https://main.viphaoka.cn/)** · **[⭐ 查看开源项目与源码](https://github.com/Laoge-AI-Money/multi-channel-navigation-template)** · [体验脱敏模板](https://laoge-ai-money.github.io/multi-channel-navigation-template/)
 
-以下截图由脱敏示例数据生成。在线演示：[GitHub Pages 在线预览](https://laoge-ai-money.github.io/multi-channel-navigation-template/)（展示虚拟示例数据）。
+> 掌上营业厅是作者运营的实际项目；本仓库是可下载、可修改、可独立部署的通用模板。仓库中的店铺和合作入口均为虚拟示例，不含实际业务链接、代理邀请码或佣金规则。
 
-![桌面端预览](docs/screenshots/desktop.png)
+## 👀 模板预览
 
-![移动端预览](docs/screenshots/mobile.png)
+以下截图展示**脱敏模板**，不是掌上营业厅的实站截图。[打开在线演示](https://laoge-ai-money.github.io/multi-channel-navigation-template/)。
 
-## 功能
+| 桌面端 | 手机端 |
+| --- | --- |
+| ![脱敏模板桌面端截图](docs/screenshots/desktop.png) | ![脱敏模板手机端截图](docs/screenshots/mobile.png) |
 
-- Hero 区与快速锚点；主推卡片与普通卡片；任意数量的店铺和合作入口。
-- FAQ 折叠问答、联系方式、移动端单列布局，主要按钮高度不小于 44px。
-- 编译时生成标题、描述、Open Graph 和 FAQ JSON-LD。
-- 浏览器本地点击计数，仅供演示排查；预留 GA4、Umami 和自定义事件钩子。
-- 输出纯静态文件，无生产数据库、密钥或 Cloudflare Worker 依赖。
+## 🌐 作者的实际项目
 
-## 快速开始
+这个开源模板来自我自己实际的网站开发和运营需求。整理模板之前，我已经基于类似设计思路搭建了独立网站 **掌上营业厅**。你可以在实站查看多入口导航、卡片布局、信息架构和移动端页面设计。
 
-需要 Node.js 18 或更新版本。没有第三方 npm 依赖，无需安装依赖。
+**[访问掌上营业厅实际项目 →](https://main.viphaoka.cn/)**
+
+![掌上营业厅实际项目首页截图，截取于 2026 年 12 月](docs/screenshots/actual-project.png)
+
+实站与开源模板分别维护：此仓库只展示虚拟店铺和渠道，方便你替换成自己的行业、品牌和链接。上图是实际项目首页的公开页面截图，不含后台内容。
+
+## 🎯 这个模板可以用来做什么？
+
+多店铺导航、多平台资源导航、服务商展示、合作伙伴入口、个人品牌展示、资源聚合落地页，以及其他多渠道业务页面。它不局限于号卡行业。
+
+## ✨ 已实现的功能
+
+- 响应式布局：手机单列、桌面双列，主要按钮高度不少于 44px。
+- 多入口卡片：可增删店铺和合作渠道，并通过 `featured` 高亮主推入口。
+- 配置驱动：站名、LOGO、文案、链接、FAQ、实际项目案例、联系方式和社群状态集中在 [config/site.json](config/site.json)。
+- FAQ 折叠问答、外部链接打开、基础 SEO 元信息与 JSON-LD。
+- 点击记录：只保存在**当前浏览器**，预留 GA4、Umami 和自定义事件钩子；不把本地点击数称作全站访问量或成交量。
+- 静态输出：无数据库和生产网站后端依赖，适合 GitHub Pages、Cloudflare Pages 等静态托管。
+
+## 🤝 交流合作与建站咨询
+
+你好，我是这个项目的作者。模板来自自己的实际项目开发，希望帮助有类似需求的人搭建独立网站。无论是想整合多个入口、调整页面设计、部署模板，还是讨论点击统计与后续功能，都欢迎交流。
+
+**QQ：[1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)**（如果客户端未打开，可复制号码添加） · **微信：扫描下方二维码**
+
+<img src="assets/wechat-contact.png" width="220" alt="作者微信二维码，扫码添加并备注 GitHub开源项目">
+
+扫码添加微信，备注「GitHub开源项目」。这里不展示邮箱。
+
+## 🚀 快速开始
+
+需要 Node.js 18 或更新版本。项目没有第三方 npm 依赖，克隆后可直接构建：
 
 ```bash
 git clone https://github.com/Laoge-AI-Money/multi-channel-navigation-template.git
@@ -32,54 +61,61 @@ npm run check
 npm run serve
 ```
 
-浏览器访问 `http://127.0.0.1:4173`。构建结果在 `dist/`，关闭预览可按 `Ctrl+C`。尚未发布仓库时，也可以直接下载项目目录后从 `npm run build` 开始。
+浏览器打开 `http://127.0.0.1:4173`。生成的网站在 `dist/`；按 `Ctrl+C` 结束本地预览。
 
-## 自定义内容
+### 修改为你自己的导航站
 
-编辑 [config/site.json](config/site.json)，保存后重新运行 `npm run build`：
+编辑 [config/site.json](config/site.json)，保存后重新运行 `npm run build`。
 
-| 想修改 | 对应字段 |
+| 你想修改的内容 | 配置字段 |
 | --- | --- |
-| 站名、介绍、首屏文字 | `siteName`、`siteDescription`、`heroTitle`、`heroSubtitle` |
-| LOGO | `logo`，指向项目内的 SVG 文件 |
-| 店铺及合作渠道 | `shops`、`agents` 数组中的 `name`、`description`、`url`、`tag`、`audience`、`button` |
-| 主推卡片 | 对应条目的 `featured: true`，其他条目可删除此字段 |
-| 常见问题 | `faq` 数组 |
-| 联系方式 | `contact.label` 与 `contact.url`；可用 `mailto:` 或 HTTPS 链接 |
-| 主题色 | [src/styles.css](src/styles.css) 顶部的 `--blue`、`--navy` 等变量 |
+| 站名、介绍、首页文案 | `siteName`、`siteDescription`、`heroTitle`、`heroSubtitle` |
+| LOGO | `logo`，指向项目内 SVG 文件 |
+| 店铺和合作入口 | `shops`、`agents` 数组；每项有名称、描述、链接、按钮等字段 |
+| 主推卡片 | 对应入口的 `featured: true` |
+| FAQ | `faq` 数组 |
+| 实际案例 | `project.title`、`project.url`、`project.description` |
+| QQ 与微信 | `contact.qq`、`contact.qqUrl`、`contact.wechatQr` |
+| 社群开放状态 | `community.wechatGroup`、`community.qqChannel` |
+| 主题色 | [src/styles.css](src/styles.css) 开头的颜色变量 |
 
-增加店铺时，在 `shops` 数组中复制一个对象，修改所有内容并给它唯一、稳定的 `id`，如 `shop_05`。删除店铺就删除整个对象；代理入口在 `agents` 中同理。`id` 也是点击事件名，更改后历史统计不会自动合并。示例网址 `example.com` 不会导向真实业务，请先换成自己的地址。
+新增店铺时复制 `shops` 中的一个对象，修改内容并给它新的稳定 `id`，例如 `shop_05`；删除时移除整个对象。合作入口在 `agents` 中同理。`id` 同时是点击事件名。示例 `example.com` 地址只是占位演示，公开自己的站点前请替换。
 
-## 点击统计口径
+要替换微信二维码，把自己的图片放入 `assets/`，再修改 `contact.wechatQr`。二维码会原比例显示并可点击放大；请先确认你愿意公开图片中的联系信息。若换 QQ 号，`contact.qq` 与 `contact.qqUrl` 的 `uin` 要一致。
 
-演示版将入口点击数存在当前浏览器的 `localStorage`。它既不是全站访问量，也不是独立访客数；清理浏览器数据后会归零。接入全站统计时，可在 `src/app.js` 中启用自己的 GA4 或 Umami 加载代码；脚本已预留对应的事件调用和 `navigation:entry-click` 事件。入口点击、有效注册、有效订单与佣金到账是不同阶段，后面几项需要业务平台独立确认。
+社群默认关闭，页面显示「筹备中」，没有假链接。开放微信群时设置 `community.wechatGroup.enabled: true`，填写 `qrCode`（项目 `assets/` 内图片）和有效 `url`；开放 QQ 频道时设置 `community.qqChannel.enabled: true` 并填写有效 `url`。构建脚本会拒绝没有地址的“已开放”入口。
 
-## 部署
+### 部署
 
-**GitHub Pages：** 在仓库的 Settings → Pages 中选择 **GitHub Actions**，工作流会运行 `npm run build` 并发布 `dist/`。首次发布后，在 Pages 页面查看生成的公开地址。
+- **GitHub Pages：** 仓库 Settings → Pages → Source 选择 **GitHub Actions**。自带工作流会构建并发布 `dist/`。
+- **Cloudflare Pages：** 连接仓库，Build command 填 `npm run build`，Build output directory 填 `dist`。
+- **其他静态托管：** 运行 `npm run build`，上传 `dist/` 内容。
 
-**Cloudflare Pages：** 新建 Pages 项目并连接仓库；Build command 填 `npm run build`，Build output directory 填 `dist`。无需配置 D1、Worker 或环境变量。
+网站中的联系方式和实际项目链接来自当前仓库默认配置。Fork 后请先改成自己的信息；若只是学习或内部预览，也可将这些区块改为你自己的示例。
 
-其他静态托管平台只需先运行 `npm run build`，上传 `dist/` 的内容。
+## 📊 点击统计口径
 
-## 需要搭建一个属于自己的网站？
+演示版只在当前浏览器的 `localStorage` 中记录入口点击。它不是全站访问量，也不能证明注册、下单、激活或佣金到账；清理浏览器数据会归零。`src/app.js` 已预留 `window.gtag`、Umami 和 `navigation:entry-click` 钩子。需要全站统计时，接入自己的分析服务并分别定义业务阶段。
 
-这个项目提供通用的多渠道导航网站基础模板。需要多店铺导航、品牌页面、部署协助，或额外的统计后台与管理功能，可以与作者交流。可讨论的服务包括模板部署、视觉调整、内容配置、导航功能定制、SEO 基础设置和后续维护。代码以 MIT 许可证开放使用；定制服务是可选项。
+## 💬 开源交流社区
 
-**公开联系方式（发布前由作者填写）：**
+后续计划建立导航网站搭建、网站运营和开源项目交流社区。当前两个入口均**筹备中**，没有群号、群二维码或频道链接。
 
-- 个人主页：[Laoge 的 GitHub](https://github.com/Laoge-AI-Money)
-- 联系邮箱：待填写
-- 微信：确认愿意公开后再填写
+| 社区 | 交流方向 | 状态 |
+| --- | --- | --- |
+| 导航网站搭建交流群 | 页面设计、模板使用、功能开发、运营经验 | 筹备中 |
+| 导航网站与开源项目交流频道 | 项目更新、技术教程、部署经验、功能需求 | 筹备中 |
 
-欢迎 Star、Fork、提 Issue 和交流改进建议。项目推广文案见 [docs/promotion-copy.md](docs/promotion-copy.md)。
+开放状态统一在 `config/site.json` 中控制。项目建议可先通过 [Issues](https://github.com/Laoge-AI-Money/multi-channel-navigation-template/issues) 提交。
 
-发布与维护步骤见 [docs/publishing.md](docs/publishing.md)。
+## 🛠️ 需要搭建类似网站？
 
-## 许可与素材
+开源模板可按 [MIT 许可证](LICENSE) 免费使用。若希望有人协助部署、定制导航页面、配置多入口、优化 UI，或开发点击统计与其他功能，也可以单独联系作者讨论；定制服务属于可选合作，不影响免费使用。
 
-代码使用 [MIT 许可证](LICENSE)，版权归 Laoge 所有。示例 LOGO 为项目内原创 SVG；未包含生产图片、二维码、第三方字体或商业素材。
+**[访问作者实际项目](https://main.viphaoka.cn/)** · **[体验开源模板](https://laoge-ai-money.github.io/multi-channel-navigation-template/)** · **[QQ 联系：1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)** · **[查看微信二维码](#-交流合作与建站咨询)**
 
-## 参与贡献
+欢迎 Star、Fork、提 Issue。推广文案在 [docs/promotion-copy.md](docs/promotion-copy.md)，发布与维护说明在 [docs/publishing.md](docs/publishing.md)，贡献指南在 [CONTRIBUTING.md](CONTRIBUTING.md)，版本记录在 [CHANGELOG.md](CHANGELOG.md)。
 
-欢迎阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+## 📄 许可与素材
+
+代码采用 [MIT 许可证](LICENSE)，版权归 Laoge 所有。示例 LOGO 为项目内原创 SVG；微信图片由作者提供并授权在此仓库作为联系方式展示。请勿将该微信图片用于你自己的站点。仓库未包含生产站点图片、第三方字体或商业素材。

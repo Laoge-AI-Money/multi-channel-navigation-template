@@ -1,14 +1,36 @@
 {
   "siteName": "我的导航站",
-  "siteDescription": "一个简单、轻量、可自定义的多入口导航网站。",
+  "siteDescription": "一个轻量、简洁、可配置的多入口导航网站模板。",
+  "repositoryUrl": "https://github.com/Laoge-AI-Money/multi-channel-navigation-template",
   "logo": "assets/logo.svg",
   "heroTitle": "把常用入口整理在一起",
   "heroSubtitle": "浏览多个店铺与合作渠道，按自己的需要选择入口。",
+  "project": {
+    "title": "掌上营业厅",
+    "url": "https://main.viphaoka.cn/",
+    "description": "作者基于类似设计思路搭建的实际项目。可查看多入口导航、卡片布局和移动端页面设计。"
+  },
   "contact": {
-    "title": "联系作者",
-    "description": "有建站或部署需求？请通过公开的联系方式交流。",
-    "label": "公开邮箱（请修改）",
-    "url": "mailto:hello@example.com"
+    "title": "交流合作与建站咨询",
+    "description": "想搭建导航网站、整合服务入口，或交流部署与功能开发？欢迎联系作者。",
+    "qq": "1084413749",
+    "qqUrl": "https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes",
+    "wechatQr": "assets/wechat-contact.png"
+  },
+  "community": {
+    "wechatGroup": {
+      "enabled": false,
+      "title": "导航网站搭建交流群",
+      "description": "交流网站搭建、页面设计、模板使用、功能开发和运营经验。",
+      "qrCode": "",
+      "url": ""
+    },
+    "qqChannel": {
+      "enabled": false,
+      "title": "导航网站与开源项目交流频道",
+      "description": "分享项目更新、技术教程、部署经验和功能需求。",
+      "url": ""
+    }
   },
   "shops": [
     { "id": "shop_01", "name": "示例店铺A", "description": "展示主要服务与资源入口。", "audience": "首次浏览的访客", "url": "https://example.com/shop-a", "tag": "主推推荐", "button": "查看店铺", "featured": true },

@@ -14,3 +14,32 @@ for (const link of document.querySelectorAll('[data-track]')) {
     window.dispatchEvent(new CustomEvent('navigation:entry-click', { detail: { eventName, url: link.href } }));
   });
 }
+
+const copyButton = document.getElementById('copy-qq');
+const copyFeedback = document.getElementById('copy-feedback');
+copyButton?.addEventListener('click', async () => {
+  const qq = copyButton.dataset.qq;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(qq);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = qq;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Copy unavailable');
+    }
+    copyFeedback.textContent = `已复制 QQ：${qq}`;
+  } catch {
+    copyFeedback.textContent = `复制失败，请手动复制 QQ：${qq}`;
+  }
+});
+
+const qrDialog = document.getElementById('qr-dialog');
+document.getElementById('qr-open')?.addEventListener('click', () => qrDialog.showModal());
+document.getElementById('qr-close')?.addEventListener('click', () => qrDialog.close());
+qrDialog?.addEventListener('click', event => { if (event.target === qrDialog) qrDialog.close(); });
