@@ -19,17 +19,18 @@
   },
   "community": {
     "wechatGroup": {
-      "enabled": false,
-      "title": "导航网站搭建交流群",
-      "description": "交流网站搭建、页面设计、模板使用、功能开发和运营经验。",
-      "qrCode": "",
+      "enabled": true,
+      "title": "捞哥的大流量卡微信群",
+      "description": "扫码入群交流网站搭建和资源导航。群二维码会过期；无法入群时请联系作者获取新码。",
+      "qrCode": "assets/wechat-group.png",
       "url": ""
     },
     "qqChannel": {
-      "enabled": false,
-      "title": "导航网站与开源项目交流频道",
+      "enabled": true,
+      "title": "捞哥的大流量卡 QQ 频道",
       "description": "分享项目更新、技术教程、部署经验和功能需求。",
-      "url": ""
+      "image": "assets/qq-channel-cover.png",
+      "url": "https://pd.qq.com/s/7vv19jkf1w?b=9"
     }
   },
   "shops": [

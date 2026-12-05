@@ -25,14 +25,14 @@ function validate() {
   if (!/^\d{5,15}$/.test(config.contact.qq)) throw new Error('Invalid QQ number');
   if (!config.contact.qqUrl.includes(`uin=${config.contact.qq}`)) throw new Error('QQ URL does not match QQ number');
   if (!/^[a-zA-Z0-9/_-]+\.svg$/.test(config.logo)) throw new Error('Logo must be a local SVG path');
-  for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode].filter(Boolean)) {
+  for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode, config.community.qqChannel.image].filter(Boolean)) {
     if (!/^assets\/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(imagePath) || !fs.existsSync(path.join(root, imagePath))) throw new Error(`Invalid or missing image: ${imagePath}`);
   }
   for (const item of [config.community.wechatGroup, config.community.qqChannel]) {
-    if (item.enabled && !item.url) throw new Error(`Enabled community entry requires URL: ${item.title}`);
     if (item.url && new URL(item.url).protocol !== 'https:') throw new Error('Community URL must use HTTPS');
   }
-  if (config.community.wechatGroup.enabled && !config.community.wechatGroup.qrCode) throw new Error('Enabled WeChat group requires QR image');
+  if (config.community.wechatGroup.enabled && !config.community.wechatGroup.qrCode && !config.community.wechatGroup.url) throw new Error('Enabled WeChat group requires QR image or URL');
+  if (config.community.qqChannel.enabled && !config.community.qqChannel.url) throw new Error('Enabled QQ channel requires URL');
 }
 validate();
 
@@ -47,9 +47,12 @@ function cards(items) {
 }
 const faq = config.faq.map(item => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join('\n');
 function communityCard(item, kind) {
-  const action = item.enabled ? `<a class="button primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">进入交流</a>` : '<span class="button disabled" aria-disabled="true">筹备中</span>';
-  const qr = item.enabled && kind === 'wechat' ? `<img class="group-qr" src="${escapeHtml(item.qrCode)}" alt="微信群二维码" loading="lazy">` : '';
-  return `<article class="community-card"><span class="community-icon" aria-hidden="true">${kind === 'wechat' ? '微' : 'Q'}</span><div><span class="status">${item.enabled ? '已开放' : '筹备中'}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${qr}${action}</div></article>`;
+  const destination = item.url || (kind === 'wechat' ? item.qrCode : '');
+  const label = kind === 'wechat' && !item.url ? '查看群二维码' : '进入交流';
+  const action = item.enabled ? `<a class="button primary" href="${escapeHtml(destination)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '<span class="button disabled" aria-disabled="true">筹备中</span>';
+  const qr = item.enabled && kind === 'wechat' && item.qrCode ? `<img class="group-qr" src="${escapeHtml(item.qrCode)}" alt="${escapeHtml(item.title)}的微信群二维码" loading="lazy">` : '';
+  const cover = item.enabled && kind === 'qq' && item.image ? `<img class="community-cover" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}的频道封面图" loading="lazy">` : '';
+  return `<article class="community-card"><span class="community-icon" aria-hidden="true">${kind === 'wechat' ? '微' : 'Q'}</span><div><span class="status">${item.enabled ? '已开放' : '筹备中'}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${qr}${cover}${action}</div></article>`;
 }
 const community = communityCard(config.community.wechatGroup, 'wechat') + communityCard(config.community.qqChannel, 'qq');
 const faqSchema = config.faq.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } }));
@@ -78,7 +81,7 @@ fs.writeFileSync(path.join(dist, 'index.html'), html);
 for (const name of ['styles.css', 'app.js']) fs.copyFileSync(path.join(root, 'src', name), path.join(dist, 'assets', name));
 fs.copyFileSync(path.join(root, config.logo), path.join(dist, config.logo));
 fs.copyFileSync(path.join(root, 'docs/screenshots/desktop.png'), path.join(dist, 'assets/template-preview.png'));
-for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode].filter(Boolean)) {
+for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode, config.community.qqChannel.image].filter(Boolean)) {
   fs.copyFileSync(path.join(root, imagePath), path.join(dist, imagePath));
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\n');

@@ -13,11 +13,13 @@ if (html.match(/class="entry-button"/g)?.length !== config.shops.length + config
 for (const url of [config.project.url, config.repositoryUrl, config.contact.qqUrl]) {
   if (!html.includes(url.replaceAll('&', '&amp;'))) throw new Error(`Missing public link: ${url}`);
 }
-for (const imagePath of [config.contact.wechatQr, 'assets/template-preview.png']) {
+for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode, config.community.qqChannel.image, 'assets/template-preview.png'].filter(Boolean)) {
   if (!fs.existsSync(path.join(root, 'dist', imagePath))) throw new Error(`Missing image: ${imagePath}`);
 }
-if (config.community.wechatGroup.enabled === false && config.community.qqChannel.enabled === false) {
-  if ((html.match(/aria-disabled="true"/g) || []).length !== 2) throw new Error('Closed communities must not have links');
+const expectedDisabled = [config.community.wechatGroup, config.community.qqChannel].filter(item => !item.enabled).length;
+if ((html.match(/aria-disabled="true"/g) || []).length !== expectedDisabled) throw new Error('Community status does not match configuration');
+for (const item of [config.community.wechatGroup, config.community.qqChannel]) {
+  if (item.enabled && !html.includes((item.url || item.qrCode).replaceAll('&', '&amp;'))) throw new Error(`Missing community entry: ${item.title}`);
 }
 if (!html.includes('id="copy-qq"') || !html.includes('id="qr-dialog"')) throw new Error('Contact controls missing');
 console.log('Built HTML contains every configured entry and no unfilled fields.');
