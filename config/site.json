@@ -29,7 +29,7 @@
       "enabled": true,
       "title": "捞哥的大流量卡 QQ 频道",
       "description": "分享项目更新、技术教程、部署经验和功能需求。",
-      "image": "assets/qq-channel-cover.png",
+      "qrCode": "assets/qq-channel-qr.jpg",
       "url": "https://pd.qq.com/s/7vv19jkf1w?b=9"
     }
   },

@@ -83,7 +83,7 @@ npm run serve
 
 要替换微信二维码，把自己的图片放入 `assets/`，再修改 `contact.wechatQr`。二维码会原比例显示并可点击放大；请先确认你愿意公开图片中的联系信息。若换 QQ 号，`contact.qq` 与 `contact.qqUrl` 的 `uin` 要一致。
 
-社群开放状态由配置控制。微信群可以只填写 `qrCode`（项目 `assets/` 内图片），按钮会打开群二维码；也可另填有效的 `url`。QQ 频道需要有效的 `url`，可选填 `image` 作为封面图。设为 `enabled: false` 时页面显示不可点击的「筹备中」。构建脚本会拒绝没有入口的“已开放”卡片。
+社群开放状态由配置控制。微信群可以只填写 `qrCode`（项目 `assets/` 内图片），按钮会打开群二维码；也可另填有效的 `url`。QQ 频道填写有效的 `url`，可选填 `qrCode`，页面会在二维码下方显示频道链接按钮。设为 `enabled: false` 时页面显示不可点击的「筹备中」。构建脚本会拒绝没有入口的“已开放”卡片。
 
 ### 部署
 
@@ -99,14 +99,16 @@ npm run serve
 
 ## 💬 开源交流社区
 
-交流群与 QQ 频道现已开放。微信群可扫描下方二维码；群码会过期，失效时请通过作者的 QQ 或微信索取新码。QQ 频道使用正式邀请链接；频道图片是**封面图，不是二维码**。
+交流群与 QQ 频道现已开放。微信群可扫描下方二维码；群码会过期，失效时请通过作者的 QQ 或微信索取新码。QQ 频道可扫码加入，也可点击二维码下方的正式邀请链接。
 
 | 社区 | 交流方向 | 状态 |
 | --- | --- | --- |
 | [捞哥的大流量卡微信群](assets/wechat-group.png) | 页面设计、模板使用、功能开发、运营经验 | 扫码加入，二维码有有效期 |
 | [捞哥的大流量卡 QQ 频道](https://pd.qq.com/s/7vv19jkf1w?b=9) | 项目更新、技术教程、部署经验、功能需求 | [打开频道](https://pd.qq.com/s/7vv19jkf1w?b=9) |
 
-<img src="assets/wechat-group.png" width="220" alt="捞哥的大流量卡微信群二维码"> <img src="assets/qq-channel-cover.png" width="130" alt="QQ 频道封面图，不是二维码">
+<img src="assets/wechat-group.png" width="220" alt="捞哥的大流量卡微信群二维码"> <img src="assets/qq-channel-qr.jpg" width="220" alt="捞哥的大流量卡 QQ 频道二维码">
+
+**[打开 QQ 频道 →](https://pd.qq.com/s/7vv19jkf1w?b=9)**
 
 开放状态统一在 `config/site.json` 中控制。群二维码失效后应替换 `assets/wechat-group.png` 并重新部署。项目建议也可通过 [Issues](https://github.com/Laoge-AI-Money/multi-channel-navigation-template/issues) 提交。
 

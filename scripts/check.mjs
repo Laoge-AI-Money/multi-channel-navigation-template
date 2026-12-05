@@ -13,7 +13,7 @@ if (html.match(/class="entry-button"/g)?.length !== config.shops.length + config
 for (const url of [config.project.url, config.repositoryUrl, config.contact.qqUrl]) {
   if (!html.includes(url.replaceAll('&', '&amp;'))) throw new Error(`Missing public link: ${url}`);
 }
-for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode, config.community.qqChannel.image, 'assets/template-preview.png'].filter(Boolean)) {
+for (const imagePath of [config.contact.wechatQr, config.community.wechatGroup.qrCode, config.community.qqChannel.qrCode, 'assets/template-preview.png'].filter(Boolean)) {
   if (!fs.existsSync(path.join(root, 'dist', imagePath))) throw new Error(`Missing image: ${imagePath}`);
 }
 const expectedDisabled = [config.community.wechatGroup, config.community.qqChannel].filter(item => !item.enabled).length;
