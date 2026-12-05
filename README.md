@@ -43,11 +43,7 @@
 
 你好，我是这个项目的作者。模板来自自己的实际项目开发，希望帮助有类似需求的人搭建独立网站。无论是想整合多个入口、调整页面设计、部署模板，还是讨论点击统计与后续功能，都欢迎交流。
 
-**QQ：[1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)**（如果客户端未打开，可复制号码添加） · **微信：扫描下方二维码**
-
-<img src="assets/wechat-contact.png" width="220" alt="作者微信二维码，扫码添加并备注 GitHub开源项目">
-
-扫码添加微信，备注「GitHub开源项目」。这里不展示邮箱。
+**QQ：[1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)**（如果客户端未打开，可复制号码添加） · **微信：[前往开源交流社区扫码添加](#-开源交流社区)**
 
 ## 🚀 快速开始
 
@@ -101,6 +97,12 @@ npm run serve
 
 交流群与 QQ 频道现已开放。微信群可扫描下方二维码；群码会过期，失效时请通过作者的 QQ 或微信索取新码。QQ 频道可扫码加入，也可点击二维码下方的正式邀请链接。
 
+### 添加作者微信
+
+<img src="assets/wechat-contact.png" width="220" alt="作者微信二维码，扫码添加并备注 GitHub开源项目">
+
+扫码添加微信，备注「GitHub开源项目」。
+
 | 社区 | 交流方向 | 状态 |
 | --- | --- | --- |
 | [捞哥的大流量卡微信群](assets/wechat-group.png) | 页面设计、模板使用、功能开发、运营经验 | 扫码加入，二维码有有效期 |
@@ -116,7 +118,7 @@ npm run serve
 
 开源模板可按 [MIT 许可证](LICENSE) 免费使用。若希望有人协助部署、定制导航页面、配置多入口、优化 UI，或开发点击统计与其他功能，也可以单独联系作者讨论；定制服务属于可选合作，不影响免费使用。
 
-**[访问作者实际项目](https://main.viphaoka.cn/)** · **[体验开源模板](https://laoge-ai-money.github.io/multi-channel-navigation-template/)** · **[QQ 联系：1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)** · **[查看微信二维码](#-交流合作与建站咨询)**
+**[访问作者实际项目](https://main.viphaoka.cn/)** · **[体验开源模板](https://laoge-ai-money.github.io/multi-channel-navigation-template/)** · **[QQ 联系：1084413749](https://wpa.qq.com/msgrd?v=3&uin=1084413749&site=qq&menu=yes)** · **[查看微信二维码](#-开源交流社区)**
 
 欢迎 Star、Fork、提 Issue。推广文案在 [docs/promotion-copy.md](docs/promotion-copy.md)，发布与维护说明在 [docs/publishing.md](docs/publishing.md)，贡献指南在 [CONTRIBUTING.md](CONTRIBUTING.md)，版本记录在 [CHANGELOG.md](CHANGELOG.md)。
 
